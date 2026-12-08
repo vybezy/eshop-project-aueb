@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLATON GYM & FITNESS</title>
+    <link rel="icon" type="image/png" href="media/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <div class="brand-icon">
+                    <a href="#" class="brand-link" title="Επιστροφή στην αρχή">
+                        <img src="media/logo.png" alt="Platon Gym & Fitness" class="brand-logo">
+                    </a>
+                </div>
+                <div>
+                    <h1 class="brand-title">
+                        PLATON <span class="title-gym">GYM</span> <span class="title-fitness">& FITNESS</span>
+                    </h1>
+                    <p class="brand-subtitle">Επαγγελματικός Γυμναστηριακός Εξοπλισμός</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container main-content">
+
+        <!-- UNDO DELETE TOAST CONTAINER -->
+        <div id="toastNotification" class="toast hidden">
+            <div class="toast-box">
+                <div class="toast-content">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span id="toastMessage" class="toast-message">Το προϊόν διαγράφηκε επιτυχώς.</span>
+                </div>
+                <button id="undoBtn" class="btn-undo">
+                    Αναίρεση
+                </button>
+            </div>
+        </div>
+
+        <!-- CUSTOMER REGISTRATION FORM -->
+        <section id="registerSection" class="card">
+            <div class="card-header card-header-responsive">
+                <div>
+                    <h2 class="card-title">
+                        <span class="dot"></span>
+                        Φόρμα Εγγραφής Πελάτη
+                    </h2>
+                    <p class="card-desc">Συμπληρώστε τα στοιχεία σας</p>
+                </div>
+            </div>
+
+            <form id="customerForm" class="stack" novalidate>
+                <div class="form-grid customer-grid">
+
+                    <!-- name -->
+                    <div>
+                        <label for="custFirstName" class="field-label">
+                            Όνομα *
+                        </label>
+                        <input type="text" id="custFirstName" required
+                            placeholder="π.χ. ΔΗΜΗΤΡΗΣ"
+                            class="field input">
+                        <p class="hint">Κεφαλαία ελληνικά χωρίς τόνους</p>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <!-- surname -->
+                    <div>
+                        <label for="custLastName" class="field-label">
+                            Επώνυμο *
+                        </label>
+                        <input type="text" id="custLastName" required
+                            placeholder="π.χ. ΠΑΠΑΔΟΠΟΥΛΟΣ"
+                            class="field input">
+                        <p class="hint">Κεφαλαία ελληνικά χωρίς τόνους</p>
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <!-- email -->
+                    <div>
+                        <label for="custEmail" class="field-label">
+                            Email *
+                        </label>
+                        <input type="email" id="custEmail" required
+                            placeholder="user@email.com"
+                            class="field input">
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <!-- register date -->
+                    <div>
+                        <label for="custRegDate" class="field-label">
+                            Ημερομηνία Εγγραφής *
+                        </label>
+                        <input type="date" id="custRegDate" required readonly
+                            class="field field-readonly">
+                        <span class="validation-msg"></span>
+                    </div>
+
+                    <!-- password field requirements checklist -->
+                    <div class="span-wide">
+                        <label for="custPassword" class="field-label">
+                            Password *
+                        </label>
+                        <input type="password" id="custPassword" required
+                            placeholder="••••••••"
+                            class="field input">
+                        <span class="validation-msg"></span>
+
+                        <!-- rules checklist box -->
+                        <div class="rules">
+                            <div id="ruleLength" class="rule invalid-rule">
+                                <span class="status-icon">✘</span> Τουλάχιστον 8 χαρακτήρες
+                            </div>
+                            <div id="ruleNumber" class="rule invalid-rule">
+                                <span class="status-icon">✘</span> Τουλάχιστον 1 αριθμό (0-9)
+                            </div>
+                            <div id="ruleLetter" class="rule invalid-rule">
+                                <span class="status-icon">✘</span> Τουλάχιστον 1 γράμμα
+                            </div>
+                            <div id="ruleSymbol" class="rule invalid-rule">
+                                <span class="status-icon">✘</span> Τουλάχιστον 1 σύμβολο (!@#$%^&*)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- confirm password -->
+                    <div>
+                        <label for="custConfirmPassword" class="field-label">
+                            Επιβεβαίωση Password *
+                        </label>
+                        <input type="password" id="custConfirmPassword" required
+                            placeholder="••••••••"
+                            class="field input">
+                        <span class="validation-msg"></span>
+                    </div>
+
+                </div>
+
+                <div class="form-actions form-actions-top" style="align-items: center; gap: 16px;">
+                    <span id="registerSuccessMsg" class="validation-msg is-success hidden"></span>
+                    <button type="submit" id="submitCustomerBtn" class="btn-primary btn-register">
+                        Εγγραφή Πελάτη
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- PRODUCT MANAGEMENT -->
+        <section id="productsSection" class="stack">
+
+            <!-- add product card -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 id="productFormTitle" class="card-title">
+                            <span class="dot"></span>
+                            Προσθήκη Νέου Προϊόντος
+                        </h2>
+                        <p class="card-desc">Εισάγετε τα στοιχεία του προϊόντος</p>
+                    </div>
+                </div>
+
+                <form id="productForm" class="stack">
+
+                    <div class="form-grid product-grid">
+
+                        <!-- product name -->
+                        <div>
+                            <label for="prodName" class="field-label">
+                                Όνομα Προϊόντος *
+                            </label>
+                            <input type="text" id="prodName" required
+                                placeholder="π.χ. ΑΛΤΗΡΑΣ RUBBER 20KG"
+                                class="field input">
+                        </div>
+
+                        <!-- product category -->
+                        <div>
+                            <label for="prodCategory" class="field-label">
+                                Κατηγορία *
+                            </label>
+                            <select id="prodCategory" required class="field input">
+                                <option value="" disabled selected>Επιλέξτε Κατηγορία</option>
+                                <option value="ΑΛΤΗΡΕΣ & ΒΑΡΗ">ΑΛΤΗΡΕΣ & ΒΑΡΗ</option>
+                                <option value="ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ">ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ</option>
+                                <option value="ΡΟYΧΙΣΜΟΣ">ΡΟYΧΙΣΜΟΣ</option>
+                                <option value="ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ">ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ</option>
+                                <option value="ΑΞΕΣΟΥΑΡ">ΑΞΕΣΟΥΑΡ</option>
+                            </select>
+                        </div>
+
+                        <!-- price -->
+                        <div>
+                            <label for="prodPrice" class="field-label">
+                                Τιμή (€) *
+                            </label>
+                            <input type="number" id="prodPrice" step="0.01" min="0.01" required
+                                placeholder="49.99"
+                                class="field input">
+                        </div>
+
+                        <!-- availability checkbox -->
+                        <div class="checkbox-wrap">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="prodAvailability" checked>
+                                <span class="checkbox-text">Άμεσα Διαθέσιμο</span>
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions form-actions-gap">
+                        <button type="submit" id="saveProductBtn" class="btn-primary btn-save">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                            </svg>
+                            <span id="saveProductBtnText">Προσθήκη Προϊόντος</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PRODUCT LIST, FILTERS AND TABLE -->
+            <div class="card stack">
+
+                <!-- filter and search bar -->
+                <div class="filter-bar">
+
+                    <!-- search input -->
+                    <div class="search-wrap">
+                        <div class="search-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <input type="text" id="searchInput"
+                            placeholder="Αναζήτηση με όνομα ή κατηγορία..."
+                            class="field input input-rounded search-input">
+                    </div>
+
+                    <!-- category filter drop down -->
+                    <div class="filter-select-wrap">
+                        <select id="categoryFilter" class="field input input-rounded">
+                            <option value="">Όλες οι Κατηγορίες</option>
+                            <option value="ΑΛΤΗΡΕΣ & ΒΑΡΗ">ΑΛΤΗΡΕΣ & ΒΑΡΗ</option>
+                            <option value="ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ">ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ</option>
+                            <option value="ΡΟYΧΙΣΜΟΣ">ΡΟYΧΙΣΜΟΣ</option>
+                            <option value="ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ">ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ</option>
+                            <option value="ΑΞΕΣΟΥΑΡ">ΑΞΕΣΟΥΑΡ</option>
+                        </select>
+                    </div>
+
+                    <!-- import/export JSON buttons -->
+                    <div class="io-buttons">
+                        <button id="exportJsonBtn" title="Εξαγωγή Προϊόντων σε JSON" class="btn-ghost">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                            </svg>
+                            Export
+                        </button>
+
+                        <label title="Εισαγωγή Προϊόντων από JSON" class="btn-ghost">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            Import
+                            <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                        </label>
+                    </div>
+
+                </div>
+
+                <!-- PRODUCTS TABLE WRAPPER -->
+                <div class="table-wrap">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="sortable" data-sort="id">
+                                    ID <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="name">
+                                    Όνομα Προϊόντος <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable" data-sort="category">
+                                    Κατηγορία <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="sortable text-right" data-sort="price">
+                                    Τιμή (€) <span class="sort-icon">↕</span>
+                                </th>
+                                <th scope="col" class="text-center">
+                                    Διαθεσιμότητα
+                                </th>
+                                <th scope="col" class="text-right">
+                                    Ενέργειες
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody" class="products-body">
+                            <!-- table rows rendered with js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- EMPTY STATE MESSAGE -->
+                <div id="emptyState" class="empty-state hidden">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                    </svg>
+                    <p class="empty-title">Δεν βρέθηκαν προϊόντα</p>
+                    <p class="empty-text">Δοκιμάστε διαφορετική αναζήτηση ή προσθέστε νέο προϊόν.</p>
+                </div>
+
+                <!-- PAGE CONTROLS -->
+                <div class="pagination-bar">
+                    <div class="page-info">
+                        Εμφάνιση <span id="pageRangeText">0</span> προϊόντων
+                    </div>
+                    <div id="paginationControls" class="pagination-controls">
+                        <!-- Pagination buttons generated dynamically -->
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>Platon Gym & Fitness Equipment Store - Maria Marini, Ilias Papanikolaidis</p>
+        </div>
+    </footer>
+
+
+    <!-- DELETE CONFIRMATION MODAL -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal-box modal-small" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+            <div class="modal-icon modal-icon-danger">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+            </div>
+            <h3 id="deleteModalTitle" class="modal-title">Διαγραφή Προϊόντος</h3>
+            <p class="modal-text">
+                Είστε βέβαιοι για τη διαγραφή του προϊόντος
+                <strong id="deleteProductName" class="modal-highlight"></strong>;
+            </p>
+            <div class="modal-actions">
+                <button type="button" id="cancelDeleteBtn" class="btn-modal btn-modal-secondary">Ακύρωση</button>
+                <button type="button" id="confirmDeleteBtn" class="btn-modal btn-modal-danger">Διαγραφή</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDIT PRODUCT MODAL -->
+    <div id="editModal" class="modal-overlay hidden">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+            <div class="modal-header">
+                <h3 id="editModalTitle" class="card-title">
+                    <span class="dot dot-amber"></span>
+                    Επεξεργασία Προϊόντος <span id="editModalId"></span>
+                </h3>
+                <button type="button" id="closeEditBtn" class="modal-close" title="Κλείσιμο">&times;</button>
+            </div>
+
+            <form id="editForm" class="stack">
+                <input type="hidden" id="editId" value="">
+
+                <div>
+                    <label for="editName" class="field-label">Όνομα Προϊόντος *</label>
+                    <input type="text" id="editName" required class="field input">
+                </div>
+
+                <div>
+                    <label for="editCategory" class="field-label">Κατηγορία *</label>
+                    <select id="editCategory" required class="field input">
+                        <option value="ΑΛΤΗΡΕΣ & ΒΑΡΗ">ΑΛΤΗΡΕΣ & ΒΑΡΗ</option>
+                        <option value="ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ">ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ</option>
+                        <option value="ΡΟYΧΙΣΜΟΣ">ΡΟYΧΙΣΜΟΣ</option>
+                        <option value="ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ">ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ</option>
+                        <option value="ΑΞΕΣΟΥΑΡ">ΑΞΕΣΟΥΑΡ</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="editPrice" class="field-label">Τιμή (€) *</label>
+                    <input type="number" id="editPrice" step="0.01" min="0.01" required class="field input">
+                </div>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" id="editAvailability">
+                    <span class="checkbox-text">Άμεσα Διαθέσιμο</span>
+                </label>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelEditModalBtn" class="btn-modal btn-modal-secondary">Ακύρωση</button>
+                    <button type="submit" class="btn-modal btn-modal-primary">Αποθήκευση Αλλαγών</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT AND PRODUCTSTORE CLASSES -->
+    <script src="logic.js"></script>
+
+    <!-- JAVASCRIPT APP LOGIC -->
+    <script>
+
+// ---------------------- UI MANAGEMENT - CUSTOMER FORM, VALIDATION, PRODUCT TABLE ----------------------
+
+        const productStore = new ProductStore();
+
+        // sample products
+        if (productStore.getAll().length === 0) {
+            productStore.add("ΑΛΤΗΡΑΣ 20KG", "ΑΛΤΗΡΕΣ & ΒΑΡΗ", 49.99, true);
+            productStore.add("ΑΛΤΗΡΑΣ 15KG", "ΑΛΤΗΡΕΣ & ΒΑΡΗ", 39.99, true);
+
+            productStore.add("ΠΑΓΚΟΣ ΓΥΜΝΑΣΤΙΚΗΣ", "ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ", 189.00, true);
+            productStore.add("ΗΛΕΚΤΡΙΚΟΣ ΔΙΑΔΡΟΜΟΣ", "ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ", 499.99, true);
+
+            productStore.add("ΜΠΛΟΥΖΑ PLATON DRY-FIT", "ΡΟYΧΙΣΜΟΣ", 24.50, true);
+            productStore.add("ΦΟΡΜΑ PLATON", "ΡΟYΧΙΣΜΟΣ", 40.50, true);
+
+            productStore.add("PROTEIN 2KG", "ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ", 59.90, false);
+            productStore.add("CREATINE 1KG", "ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ", 49.90, false);
+
+            productStore.add("ΙΜΑΝΤΕΣ CABLE CROSSOVER", "ΑΞΕΣΟΥΑΡ", 14.99, true);
+            productStore.add("WRIST STRAPS", "ΑΞΕΣΟΥΑΡ", 9.99, true);
+        }
+
+        // table pages and sorting
+        let currentPage = 1;
+        const itemsPerPage = 5;
+        let currentSort = { column: 'id', direction: 'asc' };
+        let undoTimer = null; // timer for undo delete button
+
+        // returns existing emails by checking local storage
+        const getExistingUserEmails = () => {
+            const raw = localStorage.getItem('users');
+            if (!raw) return ['user@email.com'];
+            try {
+                const users = JSON.parse(raw);
+                return users.map(u => u.email.toLowerCase());
+            } catch {
+                return ['user@email.com'];
+            }
+        };
+
+        // initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // sets today's date
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('custRegDate').value = today;
+
+            setupCustomerValidation();
+            setupProductForm();
+            setupSearchAndFilters();
+            setupSortingHeaders();
+            setupImportExport();
+
+            renderProductsTable();
+        });
+
+// ---------------------- CUSTOMER FORM W LIVE VALIDATION ----------------------
+
+        function setupCustomerValidation() {
+            const form = document.getElementById('customerForm');
+            const firstNameInput = document.getElementById('custFirstName');
+            const lastNameInput = document.getElementById('custLastName');
+            const emailInput = document.getElementById('custEmail');
+            const passwordInput = document.getElementById('custPassword');
+            const confirmPasswordInput = document.getElementById('custConfirmPassword');
+
+            // uppercase greek letters, space, and hyphen
+            const greekUppercaseRegex = /^[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ\s-]+$/;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            // accept/error helper
+            const validateField = (input, validationFn) => {
+                const msgEl = input.nextElementSibling;
+                const errorMsg = validationFn(input.value);
+
+                if (errorMsg) {
+                    input.setCustomValidity(errorMsg);
+                    input.classList.remove('is-valid');
+                    input.classList.add('is-invalid');
+                    if (msgEl && msgEl.classList.contains('validation-msg')) {
+                        msgEl.textContent = errorMsg;
+                        msgEl.className = 'validation-msg is-error';
+                    }
+                } else {
+                    input.setCustomValidity('');
+                    input.classList.remove('is-invalid');
+                    input.classList.add('is-valid');
+                    if (msgEl && msgEl.classList.contains('validation-msg')) {
+                        msgEl.textContent = '✔ Έγκυρο';
+                        msgEl.className = 'validation-msg is-success';
+                    }
+                }
+            };
+
+            // first name validation
+            firstNameInput.addEventListener('input', () => {
+                validateField(firstNameInput, (val) => {
+                    if (!val.trim()) return 'Το όνομα είναι υποχρεωτικό.';
+                    if (!greekUppercaseRegex.test(val)) return 'Επιτρέπονται μόνο κεφαλαία ελληνικά χωρίς τόνους.';
+                    return '';
+                });
+            });
+
+            // last name validation
+            lastNameInput.addEventListener('input', () => {
+                validateField(lastNameInput, (val) => {
+                    if (!val.trim()) return 'Το επώνυμο είναι υποχρεωτικό.';
+                    if (!greekUppercaseRegex.test(val)) return 'Επιτρέπονται μόνο κεφαλαία ελληνικά χωρίς τόνους.';
+                    return '';
+                });
+            });
+
+            // email validation
+            emailInput.addEventListener('input', () => {
+                validateField(emailInput, (val) => {
+                    if (!val.trim()) return 'Το email είναι υποχρεωτικό.';
+                    if (!emailRegex.test(val)) return 'Μη έγκυρη μορφή email.';
+                    const existingEmails = getExistingUserEmails();
+                    if (existingEmails.includes(val.toLowerCase().trim())) {
+                        return 'Το email χρησιμοποιείται ήδη.';
+                    }
+                    return '';
+                });
+            });
+
+            // password validation checklist update
+            passwordInput.addEventListener('input', () => {
+                const val = passwordInput.value;
+
+                const hasLength = val.length >= 8;
+                const hasNumber = /\d/.test(val);
+                const hasLetter = /[a-zA-Zα-ωΑ-Ω]/.test(val);
+                const hasSymbol = /[!@#$%^&*]/.test(val);
+
+                updatePasswordRule('ruleLength', hasLength);
+                updatePasswordRule('ruleNumber', hasNumber);
+                updatePasswordRule('ruleLetter', hasLetter);
+                updatePasswordRule('ruleSymbol', hasSymbol);
+
+                const isValid = hasLength && hasNumber && hasLetter && hasSymbol;
+
+                validateField(passwordInput, () => {
+                    if (!val) return 'Ο κωδικός είναι υποχρεωτικός.';
+                    if (!isValid) return 'Ο κωδικός δεν είναι έγκυρος.';
+                    return '';
+                });
+
+                // rechecks validate password field when main password is changed
+                if (confirmPasswordInput.value) {
+                    confirmPasswordInput.dispatchEvent(new Event('input'));
+                }
+            });
+
+            // validates confirm password
+            confirmPasswordInput.addEventListener('input', () => {
+                validateField(confirmPasswordInput, (val) => {
+                    if (!val) return 'Η επιβεβαίωση κωδικού είναι υποχρεωτική.';
+                    if (val !== passwordInput.value) return 'Οι κωδικοί δεν ταιριάζουν.';
+                    return '';
+                });
+            });
+
+            // submit register form
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // validates all fields
+                firstNameInput.dispatchEvent(new Event('input'));
+                lastNameInput.dispatchEvent(new Event('input'));
+                emailInput.dispatchEvent(new Event('input'));
+                passwordInput.dispatchEvent(new Event('input'));
+                confirmPasswordInput.dispatchEvent(new Event('input'));
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                // saves user to localStorage
+                const newUser = {
+                    firstName: firstNameInput.value,
+                    lastName: lastNameInput.value,
+                    email: emailInput.value.toLowerCase().trim(),
+                    regDate: document.getElementById('custRegDate').value,
+                    password: passwordInput.value
+                };
+
+                const rawUsers = localStorage.getItem('users');
+                const usersList = rawUsers ? JSON.parse(rawUsers) : [];
+                usersList.push(newUser);
+                localStorage.setItem('users', JSON.stringify(usersList));
+
+                // reset ui
+                form.reset();
+                document.querySelectorAll('#customerForm input').forEach(input => {
+                    input.classList.remove('is-valid', 'is-invalid');
+                });
+                document.querySelectorAll('#customerForm .validation-msg').forEach(msg => {
+                    msg.textContent = '';
+                });
+                document.getElementById('custRegDate').value = new Date().toISOString().split('T')[0];
+                resetPasswordChecklist();
+
+                // show success message for 4 seconds
+                const successMsg = document.getElementById('registerSuccessMsg');
+                successMsg.textContent = '✔ Επιτυχής εγγραφή!';
+                successMsg.classList.remove('hidden');
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 4000);
+            });
+        }
+
+        // updates password rule box with check or not
+        function updatePasswordRule(elementId, isValid) {
+            const el = document.getElementById(elementId);
+            const icon = el.querySelector('.status-icon');
+            if (isValid) {
+                el.className = 'rule valid-rule';
+                icon.textContent = '✔';
+            } else {
+                el.className = 'rule invalid-rule';
+                icon.textContent = '✘';
+            }
+        }
+
+        // resets password rule box
+        function resetPasswordChecklist() {
+            ['ruleLength', 'ruleNumber', 'ruleLetter', 'ruleSymbol'].forEach(id => {
+                updatePasswordRule(id, false);
+            });
+        }
+
+// ---------------------- PRODUCT FORM - STORE MANAGEMENT ----------------------
+
+        function setupProductForm() {
+            const form = document.getElementById('productForm');
+
+            // messages for browser's validation popups
+            const prodName = document.getElementById('prodName');
+            const prodCategory = document.getElementById('prodCategory');
+            const prodPrice = document.getElementById('prodPrice');
+
+            const showMessage = (field, getMessage) => {
+                // when the browser finds the field invalid set our own message
+                field.addEventListener('invalid', () => {
+                    field.setCustomValidity(getMessage(field.validity));
+                });
+                // clear it when the user changes the value otherwise the field stays invalid
+                field.addEventListener('input', () => field.setCustomValidity(''));
+                field.addEventListener('change', () => field.setCustomValidity(''));
+            };
+
+            showMessage(prodName, () => 'Συμπληρώστε το όνομα του προϊόντος.');
+
+            showMessage(prodCategory, () => 'Επιλέξτε μια κατηγορία από τη λίστα.');
+
+            showMessage(prodPrice, (v) => {
+                if (v.valueMissing) return 'Συμπληρώστε την τιμή.';
+                if (v.badInput) return 'Η τιμή πρέπει να είναι αριθμός.';
+                if (v.rangeUnderflow) return 'Η τιμή πρέπει να είναι τουλάχιστον 0.01 €.';
+                if (v.stepMismatch) return 'Η τιμή μπορεί να έχει έως 2 δεκαδικά ψηφία.';
+                return '';
+            });
+
+            // waits for user to submit product then adds to store
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('prodName').value;
+                const category = document.getElementById('prodCategory').value;
+                const price = document.getElementById('prodPrice').value;
+                const availability = document.getElementById('prodAvailability').checked;
+
+                try {
+                    productStore.add(name, category, price, availability);
+                    form.reset();
+                    renderProductsTable();
+                } catch (err) {
+                    alert('Σφάλμα: ' + err.message);
+                }
+            });
+
+            setupModals();
+        }
+
+// ---------------------- MODALS - EDIT AND DELETE POPUP ----------------------
+
+        let pendingDeleteId = null; // id of the product waiting for confirm delete
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.classList.add('modal-open'); // stops the page from scrolling behind popup
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        function setupModals() {
+            // delete modal
+            document.getElementById('cancelDeleteBtn').addEventListener('click', () => {
+                pendingDeleteId = null;
+                closeModal('deleteModal');
+            });
+
+            // confirm delete modal
+            document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+                if (pendingDeleteId === null) return;
+                try {
+                    const { product } = productStore.delete(pendingDeleteId);
+                    renderProductsTable();
+                    showUndo(`Το προϊόν "${product.getName()}" διαγράφηκε.`);
+                } catch (err) {
+                    alert('Σφάλμα: ' + err.message);
+                }
+                pendingDeleteId = null;
+                closeModal('deleteModal');
+            });
+
+            // edit modal
+            document.getElementById('closeEditBtn').addEventListener('click', () => closeModal('editModal'));
+            document.getElementById('cancelEditModalBtn').addEventListener('click', () => closeModal('editModal'));
+
+            document.getElementById('editForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                try { // try to update product
+                    productStore.update(document.getElementById('editId').value, {
+                        name: document.getElementById('editName').value,
+                        category: document.getElementById('editCategory').value,
+                        price: document.getElementById('editPrice').value,
+                        availability: document.getElementById('editAvailability').checked
+                    });
+                    renderProductsTable(); // reloads product table
+                    closeModal('editModal');
+                } catch (err) {
+                    alert('Σφάλμα: ' + err.message);
+                }
+            });
+
+            const editName = document.getElementById('editName');
+            const editCategory = document.getElementById('editCategory');
+            const editPrice = document.getElementById('editPrice');
+
+            const bindCustomValidation = (field, getMessage) => {
+                field.addEventListener('invalid', () => {
+                    field.setCustomValidity(getMessage(field.validity));
+                });
+                field.addEventListener('input', () => field.setCustomValidity(''));
+                field.addEventListener('change', () => field.setCustomValidity(''));
+            };
+
+            bindCustomValidation(editName, () => 'Δώστε ένα έγκυρο όνομα προϊόντος.');
+            bindCustomValidation(editCategory, () => 'Παρακαλώ επιλέξτε κατηγορία προϊόντος.');
+            bindCustomValidation(editPrice, (v) => {
+                if (v.valueMissing) return 'Η τιμή είναι υποχρεωτική στην επεξεργασία.';
+                if (v.badInput) return 'Εισάγετε έγκυρο αριθμό για την τιμή.';
+                if (v.rangeUnderflow) return 'Η τιμή πρέπει να είναι τουλάχιστον 0.01 €.';
+                if (v.stepMismatch) return 'Επιτρέπονται έως 2 δεκαδικά ψηφία.';
+                return '';
+            });
+
+            // clicking background closes popup
+            ['deleteModal', 'editModal'].forEach(modalId => {
+                document.getElementById(modalId).addEventListener('click', (e) => {
+                    if (e.target.id === modalId) closeModal(modalId);
+                });
+            });
+
+            // esc key closes popups
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal('deleteModal');
+                    closeModal('editModal');
+                }
+            });
+
+
+        }
+
+        function editProduct(id) {
+            const product = productStore.findById(id);
+            if (!product) return;
+
+            document.getElementById('editId').value = product.getId();
+            document.getElementById('editModalId').textContent = `#${product.getId()}`;
+            document.getElementById('editName').value = product.getName();
+            document.getElementById('editCategory').value = product.getCategory();
+            document.getElementById('editPrice').value = product.getPrice();
+            document.getElementById('editAvailability').checked = product.getAvailability();
+
+            openModal('editModal');
+            document.getElementById('editName').focus();
+        }
+
+        function deleteProduct(id) {
+            const product = productStore.findById(id);
+            if (!product) return;
+
+            pendingDeleteId = product.getId();
+            document.getElementById('deleteProductName').textContent = `"${product.getName()}"`;
+            openModal('deleteModal');
+        }
+
+        // undo delete toast popup
+        function showUndo(msg) {
+            const toast = document.getElementById('toastNotification');
+            const messageEl = document.getElementById('toastMessage');
+            const undoBtn = document.getElementById('undoBtn');
+
+            messageEl.textContent = msg;
+            toast.classList.remove('hidden');
+
+            if (undoTimer) clearTimeout(undoTimer);
+
+            undoBtn.onclick = () => {
+                try {
+                    productStore.undoDelete();
+                    renderProductsTable();
+                    toast.classList.add('hidden');
+                } catch (err) {
+                    console.error(err);
+                }
+            };
+
+            undoTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 5000);
+        }
+
+        // search, filtering, sorting, and pages
+
+        function setupSearchAndFilters() {
+            const searchInput = document.getElementById('searchInput');
+            const categoryFilter = document.getElementById('categoryFilter');
+
+            const handleFilterChange = () => {
+                currentPage = 1; // resets to page 1 when filter applied
+                renderProductsTable();
+            };
+
+            searchInput.addEventListener('input', handleFilterChange);
+            categoryFilter.addEventListener('change', handleFilterChange);
+        }
+
+        function setupSortingHeaders() {
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                th.addEventListener('click', () => {
+                    const col = th.getAttribute('data-sort');
+                    if (currentSort.column === col) {
+                        currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        currentSort.column = col;
+                        currentSort.direction = 'asc';
+                    }
+                    renderProductsTable();
+                });
+            });
+        }
+
+        function renderProductsTable() {
+            const searchKeyword = document.getElementById('searchInput').value;
+            const categoryValue = document.getElementById('categoryFilter').value;
+
+            // fetch filtered items with ProductStore search
+            let products = productStore.search(searchKeyword, categoryValue);
+
+            // sort products
+            products.sort((a, b) => {
+                let valA, valB;
+                switch (currentSort.column) {
+                    case 'name':
+                        valA = a.getName();
+                        valB = b.getName();
+                        break;
+                    case 'category':
+                        valA = a.getCategory();
+                        valB = b.getCategory();
+                        break;
+                    case 'price':
+                        valA = a.getPrice();
+                        valB = b.getPrice();
+                        break;
+                    case 'id':
+                    default:
+                        valA = a.getId();
+                        valB = b.getId();
+                        break;
+                }
+
+                if (valA < valB) return currentSort.direction === 'asc' ? -1 : 1;
+                if (valA > valB) return currentSort.direction === 'asc' ? 1 : -1;
+                return 0;
+            });
+
+            // calculate pages
+            const totalItems = products.length;
+            const totalPages = Math.ceil(totalItems / itemsPerPage) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const paginatedProducts = products.slice(startIndex, startIndex + itemsPerPage);
+
+            // render table rows
+            const tbody = document.getElementById('productsTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            tbody.innerHTML = '';
+
+            if (paginatedProducts.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+
+                paginatedProducts.forEach(product => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'product-row';
+
+                    tr.innerHTML = `
+                        <td class="cell-id">#${product.getId()}</td>
+                        <td class="cell-name">${escapeHtml(product.getName())}</td>
+                        <td class="cell-category">
+                            <span class="category-tag">
+                                ${escapeHtml(product.getCategory())}
+                            </span>
+                        </td>
+                        <td class="cell-price">€${product.getPrice().toFixed(2)}</td>
+                        <td class="text-center">
+                            ${product.getAvailability()
+                                ? '<span class="status-pill status-available"><span class="status-dot"></span>Διαθέσιμο</span>'
+                                : '<span class="status-pill status-soldout"><span class="status-dot"></span>Εξαντλήθηκε</span>'}
+                        </td>
+                        <td class="cell-actions">
+                            <button onclick="editProduct(${product.getId()})" title="Επεξεργασία"
+                                class="btn-row btn-edit">
+                                ✏️ Επεξεργασία
+                            </button>
+                            <button onclick="deleteProduct(${product.getId()})" title="Διαγραφή"
+                                class="btn-row btn-delete">
+                                🗑️ Διαγραφή
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+
+            // update page text and controls
+            const endDisplay = Math.min(startIndex + itemsPerPage, totalItems);
+            document.getElementById('pageRangeText').textContent = totalItems === 0 ? '0' : `${startIndex + 1}-${endDisplay} από ${totalItems}`;
+
+            renderPaginationControls(totalPages);
+        }
+
+        function renderPaginationControls(totalPages) {
+            const container = document.getElementById('paginationControls');
+            container.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // prev button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = `page-btn page-nav${currentPage === 1 ? ' is-disabled' : ''}`;
+            prevBtn.textContent = '« Προηγούμενο';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => { currentPage--; renderProductsTable(); };
+            container.appendChild(prevBtn);
+
+            // page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.className = `page-btn page-num${i === currentPage ? ' is-active' : ''}`;
+                pageBtn.textContent = i;
+                pageBtn.onclick = () => { currentPage = i; renderProductsTable(); };
+                container.appendChild(pageBtn);
+            }
+
+            // next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = `page-btn page-nav${currentPage === totalPages ? ' is-disabled' : ''}`;
+            nextBtn.textContent = 'Επόμενο »';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => { currentPage++; renderProductsTable(); };
+            container.appendChild(nextBtn);
+        }
+
+// ---------------------- IMPORT AND EXPORT JSON FILES ----------------------
+
+        function setupImportExport() {
+            const exportBtn = document.getElementById('exportJsonBtn');
+            const importInput = document.getElementById('importJsonInput');
+
+            exportBtn.addEventListener('click', () => {
+                const products = productStore.getAll();
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(products, null, 2));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                downloadAnchor.setAttribute("download", `products_platon_fitness_${new Date().toISOString().split('T')[0]}.json`);
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+            });
+
+            importInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const importedData = JSON.parse(event.target.result);
+                        if (!Array.isArray(importedData)) throw new Error("Μη έγκυρη δομή αρχείου.");
+
+                        let count = 0;
+                        importedData.forEach(item => {
+                            if (item.name && item.category && item.price !== undefined) {
+                                productStore.add(item.name, item.category, item.price, item.availability);
+                                count++;
+                            }
+                        });
+
+                        alert(`Εισήχθησαν με επιτυχία ${count} προϊόντα!`);
+                        renderProductsTable();
+                    } catch (err) {
+                        alert("Σφάλμα κατά την εισαγωγή: " + err.message);
+                    }
+                };
+                reader.readAsText(file);
+            });
+        }
+
+        // helper string escape html to stop characters/tags from being perceived as html code
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
