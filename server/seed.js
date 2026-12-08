@@ -6,16 +6,16 @@ const Order = require('./models/Order');
 
 const usersData = [
   {
-    firstName: 'Πλάτων',
-    lastName: 'Διαχειριστής',
-    email: 'admin@platon-gym.gr',
+    firstName: 'Admin',
+    lastName: 'Admin',
+    email: 'admin@platongym.gr',
     password: 'AdminPassword123!',
     role: 'Admin',
   },
   {
-    firstName: 'Νίκος',
-    lastName: 'Αθλητής',
-    email: 'user@platon-gym.gr',
+    firstName: 'ΓΕΩΡΓΟΣ',
+    lastName: 'ΠΑΠΑΔΟΠΟΥΛΟΣ',
+    email: 'georgepap@email.gr',
     password: 'UserPassword123!',
     role: 'User',
   },
@@ -23,92 +23,84 @@ const usersData = [
 
 const productsData = [
   {
-    name: 'Ρυθμιζόμενοι Αλτήρες 2x24kg',
-    description: 'Σετ ρυθμιζόμενων αλτήρων με μηχανισμό ταχείας αλλαγής κιλών για οικιακή χρήση.',
-    category: 'Ελεύθερα Βάρη',
-    price: 189.0,
+    name: 'ΑΛΤΗΡΑΣ 20KG',
+    description: 'Αλτήρας των 20kg.',
+    category: 'ΑΛΤΗΡΕΣ & ΒΑΡΗ',
+    price: 49.99,
     stock: 15,
-    image: '/images/adjustable-dumbbells.jpg',
+    image: 'media/product_images/Αλτήρας 20kg.jpg',
   },
   {
-    name: 'Ολυμπιακή Μπάρα 20kg (220cm)',
-    description: 'Ατσάλινη μπάρα διαμέτρου 50mm στα μανίκια με αντιολισθητική χάραξη.',
-    category: 'Μπάρες & Δίσκοι',
-    price: 210.0,
+    name: 'ΑΛΤΗΡΑΣ 15KG',
+    description: 'Αλτήρας των 15kg.',
+    category: 'ΑΛΤΗΡΕΣ & ΒΑΡΗ',
+    price: 39.99,
     stock: 10,
-    image: '/images/olympic-barbell.jpg',
+    image: 'media/product_images/Αλτήρας 15kg.jpg',
   },
   {
-    name: 'Σετ Πλάκες Βαρών Καουτσούκ 100kg',
-    description: 'Πλάκες 50mm με επένδυση καουτσούκ για προστασία δαπέδου και μείωση θορύβου.',
-    category: 'Μπάρες & Δίσκοι',
-    price: 295.0,
+    name: 'ΠΑΓΚΟΣ ΓΥΜΝΑΣΤΙΚΗΣ',
+    description: 'Πάγκος Γυμναστικής με 8 ρυθμίσεις.',
+    category: 'ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ',
+    price: 189.00,
     stock: 8,
-    image: '/images/rubber-weight-plates.jpg',
+    image: 'media/product_images/Πάγκος Γυμναστικής.webp',
   },
   {
-    name: 'Power Rack / Κλωβός Ισχύος',
-    description: 'Στιβαρός μεταλλικός κλωβός με μπάρες ασφαλείας και μονόζυγο έλξεων.',
-    category: 'Racks & Πάγκοι',
-    price: 460.0,
+    name: 'ΗΛΕΚΤΡΙΚΟΣ ΔΙΑΔΡΟΜΟΣ',
+    description: 'Ηλεκτρικός διάδρομος τελευταίας τεχνολογίας με οθόνη.',
+    category: 'ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ',
+    price: 499.99,
     stock: 5,
-    image: '/images/power-rack.jpg',
+    image: 'media/product_images/Ηλεκτρικός Διάδρομος.jpeg',
   },
   {
-    name: 'Πάγκος Γυμναστικής Πολλαπλών Θέσεων',
-    description: 'Ρυθμιζόμενη πλάτη σε επίπεδη, επικλινή και κάθετη θέση με ενισχυμένη ταπετσαρία.',
-    category: 'Racks & Πάγκοι',
-    price: 155.0,
+    name: 'ΜΠΛΟΥΖΑ PLATON DRY-FIT',
+    description: 'Μπλούζα με λογότυπο.',
+    category: 'ΡΟYΧΙΣΜΟΣ',
+    price: 24.50,
     stock: 12,
-    image: '/images/adjustable-bench.jpg',
+    image: 'media/product_images/Μπλούζα Platon Dry Fit.webp',
   },
   {
-    name: 'Kettlebell Χυτοσίδηρου 16kg',
-    description: 'Ενιαία χύτευση με ματ επίστρωση και άνετη λαβή για swings, snatch και λειτουργική προπόνηση.',
-    category: 'Λειτουργική Προπόνηση',
-    price: 54.0,
+    name: 'ΦΟΡΜΑ PLATON',
+    description: 'Φόρμα με λογότυπο.',
+    category: 'ΡΟYΧΙΣΜΟΣ',
+    price: 40.50,
     stock: 20,
-    image: '/images/kettlebell-16kg.jpg',
+    image: 'media/product_images/Φόρμα Platon.jpeg',
   },
   {
-    name: 'Στρώμα Γυμναστικής Υψηλής Πυκνότητας 15mm',
-    description: 'Αντιολισθητικό στρώμα για ασκήσεις εδάφους, διατάσεις και core.',
-    category: 'Αξεσουάρ',
-    price: 32.0,
+    name: 'PROTEIN 2KG',
+    description: 'Πρωτεϊνικό συμπλήρωμα διατροφής 2kg.',
+    category: 'ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ',
+    price: 59.90,
     stock: 30,
-    image: '/images/gym-mat.jpg',
+    image: 'media/product_images/Protein 2kg.jpeg',
   },
   {
-    name: 'Σετ Λάστιχα Αντίστασης (5 Επίπεδα)',
-    description: 'Λάστιχα διαφορετικής αντίστασης για προθέρμανση, υποβοήθηση έλξεων και ενδυνάμωση.',
-    category: 'Λειτουργική Προπόνηση',
-    price: 24.0,
+    name: 'CREATINE 1KG',
+    description: 'Συμπλήρωμα διατροφής Κρεατίνης 1kg.',
+    category: 'ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ',
+    price: 49.90,
     stock: 40,
-    image: '/images/resistance-bands.jpg',
+    image: 'media/product_images/Creatine 1kg.jpeg',
   },
   {
-    name: 'Σχοινάκι Ταχύτητας με Ρουλεμάν',
-    description: 'Ελαφρύ σχοινάκι με ρυθμιζόμενο συρματόσχοινο για καρδιοαναπνευστική αντοχή.',
-    category: 'Καρδιοαναπνευστικά',
-    price: 18.0,
+    name: 'ΙΜΑΝΤΕΣ CABLE CROSSOVER',
+    description: 'Attachment για το μηχάνημα καλωδίου στο γυμναστήριο.',
+    category: 'ΑΞΕΣΟΥΑΡ',
+    price: 14.99,
     stock: 35,
-    image: '/images/speed-rope.jpg',
+    image: 'media/product_images/Ιμάντες Cable Crossover.jpeg',
   },
   {
-    name: 'Μονόζυγο Πόρτας Χωρίς Βίδες',
-    description: 'Μονόζυγο πολλαπλών λαβών που τοποθετείται σταθερά σε κάσα πόρτας.',
-    category: 'Racks & Πάγκοι',
-    price: 39.0,
+    name: 'WRIST STRAPS',
+    description: 'Ιμάντες για τους καρπούς για ενίσχυση.',
+    category: 'ΑΞΕΣΟΥΑΡ',
+    price: 9.99,
     stock: 18,
-    image: '/images/doorway-pullup-bar.jpg',
-  },
-  {
-    name: 'Medicine Ball Δερμάτινη 9kg',
-    description: 'Μπάλα ιατρικής γυμναστικής για ρίψεις, slams και εκρηκτικότητα.',
-    category: 'Λειτουργική Προπόνηση',
-    price: 48.0,
-    stock: 14,
-    image: '/images/medicine-ball.jpg',
+    image: 'media/product_images/Wrist Straps.jpeg',
   },
 ];
 
@@ -117,12 +109,12 @@ async function seedDatabase() {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('Connected to MongoDB for seeding...');
 
-    // Καθαρισμός προηγούμενων δεδομένων ώστε να μην δημιουργούνται διπλότυπα
+    // delete prev data to avoid duplicates
     await Order.deleteMany({});
     await Product.deleteMany({});
     await User.deleteMany({});
 
-    // Χρήση .save() αντί για insertMany ώστε να τρέξει το pre('save') hook για hashing του password
+    // used .save() so pre('save') is triggered and the password is hashed
     for (const userItem of usersData) {
       const user = new User(userItem);
       await user.save();
