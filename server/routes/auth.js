@@ -46,4 +46,32 @@ router.post('/register', async (req, res) => {
     })
 });
 
+router.post('/login', async (req, res) => {
+
+    const { email, password } = req.body;
+
+    if ( !email || !password) {
+        return res.status(400).json({ message: 'All fields are required.' });
+    }
+
+    const user = await User.findOne({email : email});
+    if (!user){
+        return res.status(401).json({message: 'Invalid email or password.'})
+    }
+
+    const isMatch = await bcrypt.compare(password, user.password); // compares given password with hashed password in mongodb
+    if (!isMatch){
+        return res.status(401).json({message: 'Invalid email or password.'})
+    }
+
+    const token = jwt.sign(
+        { id: user._id, role: user.role },
+        process.env.JWT_SECRET,
+        { expiresIn: '1d' } // token expiry
+    );
+
+    return res.status(200).json({ token, user: { id:user.id, firstName:user.firstName, email:user.email, role:user.role } })
+
+});
+
 module.exports = router;
