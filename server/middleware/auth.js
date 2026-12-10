@@ -4,7 +4,7 @@ function auth(req, res, next) {
     const header = req.headers.authorization; // read req header
 
     if (!header || !header.startsWith('Bearer ')) { // no token
-        return res.status(401).json({ message: 'No token provided.' });
+        return res.status(401).json({ message: "No token provided." });
     }
 
     const token = header.split(' ')[1] // splits token into array and takes token part
@@ -14,7 +14,7 @@ function auth(req, res, next) {
         req.user = decoded; // only id and role in token (already json)
         next();
     } catch (err) {
-        return res.status(401).json({ message: 'Invalid or expired token.' });
+        return res.status(401).json({ message: "Invalid or expired token." });
     }
 }
 
