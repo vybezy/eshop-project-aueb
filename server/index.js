@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 
 const authRoutes = require('./routes/auth');
 const orderRoutes = require('./routes/orders');
+const productRoutes = require('./routes/products');
 
 const app = express();
 app.use(express.json());
@@ -15,6 +16,7 @@ app.get('/api/health', (req, res) => {
 // Mount API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/products', productRoutes);
 
 // Central error handler
 app.use((err, req, res, next) => {
