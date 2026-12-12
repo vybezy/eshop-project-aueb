@@ -21,7 +21,16 @@ app.use('/api/products', productRoutes);
 // Central error handler
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(err.status || 500).json({
+  
+  if (err.code === 11000) {
+    return res.status(400).json({ message: 'Duplicate value: this already exists.' });
+  }
+
+  if (err.name === 'ValidationError' || err.name === 'CastError') {
+    return res.status(400).json({ message: err.message });
+  }
+
+  res.status(err.status === 500).json({
     message: err.message || 'Internal server error',
   });
 });

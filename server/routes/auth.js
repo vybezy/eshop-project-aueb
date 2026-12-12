@@ -42,7 +42,7 @@ router.post('/register', async (req, res) => {
 
     return res.status(201).json({
         message: "Successfully registered.",
-        user: { id: user._id, firstName: user.firstName, email: user.email, role: user.role }
+        user: { id: user.id, firstName: user.firstName, email: user.email, role: user.role }
     })
 });
 

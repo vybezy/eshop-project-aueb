@@ -1,4 +1,3 @@
-// AUEB-WEB-2026
 const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
