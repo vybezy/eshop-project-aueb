@@ -1,10 +1,10 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-const express = require('express'); // imports express library in var express
-const router = express.Router(); // uses router from the library
+const express = require('express');
+const router = express.Router();
 
-const User = require('../models/User'); // imports user file
+const User = require('../models/User');
 
 router.post('/register', async (req, res) => {
 
