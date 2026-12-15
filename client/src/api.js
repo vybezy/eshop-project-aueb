@@ -1,9 +1,25 @@
-//All calls to backend are Here
 const API_BASE = '/api';
 
 function getAuthHeaders() {
   const token = localStorage.getItem('token');
   return token ? { Authorization: `Bearer ${token}` } : {};
+}
+
+export async function register(user) {
+
+    const res = await fetch('${API_BASE}/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user), // turns JS obj into JSON text to go into req body
+    });
+
+    const data = await res.json(); // reads res body
+
+    if (!res.ok) { // res.ok = true (200,201)
+        throw new Error(data.message);
+    }
+
+    return data;
 }
 
 // --- Products ---
