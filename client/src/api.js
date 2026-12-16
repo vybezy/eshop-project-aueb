@@ -1,3 +1,4 @@
+// connector between client(react) and server
 const API_BASE = '/api';
 
 function getAuthHeaders() {
@@ -5,12 +6,31 @@ function getAuthHeaders() {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
+// --- Register ---
 export async function register(user) {
 
-    const res = await fetch('${API_BASE}/auth/register', {
+    const res = await fetch(`${API_BASE}/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(user), // turns JS obj into JSON text to go into req body
+    });
+
+    const data = await res.json(); // reads res body
+
+    if (!res.ok) { // res.ok = true (200,201)
+        throw new Error(data.message);
+    }
+
+    return data;
+}
+
+// --- Register ---
+export async function login(user) {
+
+    const res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(user),
     });
 
     const data = await res.json(); // reads res body
