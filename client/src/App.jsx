@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Link, Route, Routes } from 'react-router';
+import { Route, Routes } from 'react-router';
 
+import Navbar from './components/Navbar';
 import AdminProducts from './pages/AdminProducts';
 import Cart from './pages/Cart';
 import Catalog from './pages/Catalog';
@@ -89,23 +90,7 @@ export default function App() {
 
   return (
     <>
-      <nav
-        style={{
-          display: 'flex',
-          gap: 16,
-          padding: '12px 16px',
-          borderBottom: '1px solid #e5e7eb',
-          background: '#f9fafb',
-          flexWrap: 'wrap',
-        }}
-      >
-        <Link to="/">Κατάλογος</Link>
-        <Link to="/cart">Καλάθι ({cartCount})</Link>
-        <Link to="/login">Σύνδεση</Link>
-        <Link to="/register">Εγγραφή</Link>
-        <Link to="/adminproducts">Admin</Link>
-        <Link to="/orders">Οι Παραγγελίες μου</Link>
-      </nav>
+      <Navbar cartCount = {cartCount} />
 
       {/* different pages (path = page url / element = what it shows) */}
       <Routes>
