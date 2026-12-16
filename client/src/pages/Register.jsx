@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { register } from '../api';
 
 export default function Register() { // runs every time react draws page
     const [firstName, setFirstName] = useState('');
@@ -6,21 +7,24 @@ export default function Register() { // runs every time react draws page
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    function handleRegister(e) {
+    async function handleRegister(e) {
         e.preventDefault() // dont reset page
+
+        await register({ firstName, lastName, email, password}); // becomes user in api.js then into JSON to server
     }
+
     return (
         <div>
             <h1>Register</h1>
-            <form>
+            <form onSubmit={handleRegister}>
                 <input value={firstName} onChange={e => setFirstName(e.target.value)} placeholder="First name" />
                 <input value={lastName} onChange={e => setLastName(e.target.value)} placeholder="Last name" />
                 <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" />
                 <input value={password} type="password" onChange={e => setPassword(e.target.value)} placeholder="Password" />
+                <button type="submit">
+                    Register
+                </button>
             </form>
-            <button>
-                type = "Register"
-            </button>
         </div>
     );
 }
