@@ -1,16 +1,30 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
+
 import { register } from '../api';
 
 export default function Register() { // runs every time react draws page
+    const navigate = useNavigate();
+
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
+      const [message, setMessage] = useState('');
+
+
     async function handleRegister(e) {
         e.preventDefault() // dont reset page
 
-        await register({ firstName, lastName, email, password}); // becomes user in api.js then into JSON to server
+        try {
+            await register({ firstName, lastName, email, password}); // becomes user in api.js then into JSON to server
+            navigate('/login')
+
+        } catch (err) {
+            setMessage(err.message);
+        }
+
     }
 
     return (
@@ -25,6 +39,7 @@ export default function Register() { // runs every time react draws page
                     Register
                 </button>
             </form>
+            <p>{message}</p>
         </div>
     );
 }

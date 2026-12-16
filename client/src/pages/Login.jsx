@@ -10,7 +10,7 @@ export default function Login() { // runs every time react draws page
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const [message, Message] = useState('');
+  const [message, setMessage] = useState('');
 
   async function handleLogin(e) {
       e.preventDefault() // dont reset page
@@ -26,7 +26,6 @@ export default function Login() { // runs every time react draws page
         } else {
           navigate('/');
         }
-        setMessage('Logged in as: ' + data.user.firstName);
 
       } catch (err) {
         setMessage(err.message);
@@ -43,6 +42,7 @@ export default function Login() { // runs every time react draws page
           Login
         </button>
       </form>
+      <p>{message}</p>
     </div>
   );
 }
