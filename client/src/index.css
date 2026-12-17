@@ -1,0 +1,1324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* major-general settings */
+
+/*assurance that every new element has these settings */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+}
+
+/* base document text and line height settings */
+html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+}
+
+/* remove default margins from core tags */
+body,
+h1, h2, p {
+    margin: 0;
+}
+
+/* inherit font styling for headings */
+h1, h2 {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+/* inherit text colors and remove default link decorations */
+a {
+    color: inherit;
+    text-decoration: inherit;
+}
+
+/* reset form controls font and spacing */
+button, input, select {
+    font-family: inherit;
+    font-size: 100%;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+/* make buttons clickable with transparent backgrounds */
+button {
+    background-color: transparent;
+    background-image: none;
+    cursor: pointer;
+    text-transform: none;
+}
+
+/* default cursor for disabled elements */
+:disabled {
+    cursor: default;
+}
+
+/* placeholder text color styling */
+input::placeholder {
+    opacity: 1;
+    color: #9ca3af;
+}
+
+/* table structural alignment */
+table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: inherit;
+}
+
+/* smooth scrolling effect for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* logo container block transition */
+.brand-link {
+    display: block;
+    transition: transform 150ms ease;
+}
+
+/* logo zoom in on hover */
+.brand-link:hover {
+    transform: scale(1.05);
+}
+
+/*  main page settings*/
+
+/* global body font, dark theme background, and sticky footer layout via flexbox */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0b0f17;
+    color: #f3f4f6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* text selection highlight colors */
+::selection {
+    background-color: #15fdfd;
+    color: #0b0f17;
+}
+
+/* custom scrollbar track and thumb styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0d1117;
+}
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #15fdfd;
+}
+
+/* responsive max-width container with centered alignment and side padding */
+.container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+
+/* utility class to completely hide elements */
+.hidden {
+    display: none !important;
+}
+
+/*header settings*/
+/* sticky top navigation header bar styling */
+.site-header {
+    background-color: #161b22;
+    border-bottom: 1px solid #30363d;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 6px rgba(21, 253, 253, 0.1);
+}
+
+/* fixed height and horizontal alignment inside the header */
+.header-inner {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* flex layout for brand logo and title */
+.brand {
+    display: flex;
+    align-items: center;
+}
+.brand > * + * {
+    margin-left: 4px;
+}
+
+.brand-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-right: -16px;
+}
+
+/* gradient styling for main site title text */
+.brand-title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    background-image: linear-gradient(to right, #ffffff, #e5e7eb, #15fdfd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/*separate colors for the title*/
+.brand-title .title-gym {
+    color: #15fdfd;
+}
+
+.brand-title .title-fitness {
+    color: #f15acf;
+}
+
+/* subtitle styling below main title */
+.brand-subtitle {
+    font-size: 12px;
+    line-height: 16px;
+    color: #9ca3af;
+    font-weight: 500;
+}
+
+/* layout and card settings*/
+
+/* main content vertical padding and expansion */
+.main-content {
+    padding-top: 32px;
+    padding-bottom: 32px;
+    flex: 1 1 0%;
+    width: 100%;
+}
+.main-content > * + * {
+    margin-top: 48px;
+}
+
+/* vertical stacking utility with spacing */
+.stack > * + * {
+    margin-top: 24px;
+}
+
+/* card container background, borders, and shadow box */
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* header line separator inside cards */
+.card-header {
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+/* responsive card header layout adjustments for mobile */
+.card-header-responsive {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+
+/* card title font size and spacing */
+.card-title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/*decorative dot indicator*/
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background-color: #15fdfd;
+    display: inline-block;
+}
+.dot-amber {
+    background-color: #15fdfd;
+}
+
+/*description below card title*/
+.card-desc {
+    font-size: 12px;
+    line-height: 16px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+/*forms settings*/
+/* base grid structure for form inputs */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* uppercase field label styling */
+.field-label {
+    display: block;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #d1d5db;
+    margin-bottom: 4px;
+}
+
+/* standard text input and select field box styling */
+.field {
+    width: 100%;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* input text color and smooth focus transitions */
+.input {
+    color: #ffffff;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.input::placeholder {
+    color: #6b7280;
+}
+
+/* error border state for invalid/valid inputs */
+.input.is-invalid {
+    border-color: #ef4444;
+}
+.input.is-valid {
+    border-color: #22c55e;
+}
+
+/* neon border highlight when input is focused */
+.input:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    border-color: #15fdfd;
+}
+
+/* disabled readonly field style */
+.field-readonly {
+    background-color: rgba(13, 17, 23, 0.6);
+    color: #d1d5db;
+    cursor: not-allowed;
+}
+
+/* extra rounded input variant */
+.input-rounded {
+    border-radius: 12px;
+}
+
+/* small helper text under inputs */
+.hint {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 4px;
+}
+
+/* live validation error or success feedback message */
+.validation-msg {
+    font-size: 12px;
+    line-height: 16px;
+    display: block;
+    margin-top: 4px;
+    min-height: 18px;
+}
+.validation-msg.is-error,
+.validation-msg.is-success {
+    min-height: 0;
+    font-weight: 500;
+}
+.validation-msg.is-error {
+    color: #f87171;
+}
+.validation-msg.is-success {
+    color: #4ade80;
+}
+
+/* Password checklist box container styling */
+.rules {
+    margin-top: 8px;
+    padding: 10px;
+    background-color: #0d1117;
+    border: 1px solid rgba(48, 54, 61, 0.6);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 16px;
+}
+.rules > * + * {
+    margin-top: 4px;
+}
+
+/* individual rule item flex layout */
+.rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+/*colors for password satsifaction*/
+.valid-rule {
+    color: #22c55e;
+}
+.invalid-rule {
+    color: #ef4444;
+}
+
+/* checkbox container alignment */
+.checkbox-wrap {
+    display: flex;
+    align-items: center;
+    padding-top: 24px;
+}
+
+/* checkbox label wrapper with custom cursor */
+.checkbox-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* native checkbox input customization */
+.checkbox-label input {
+    width: 20px;
+    height: 20px;
+    accent-color: #15fdfd;
+    background-color: #0d1117;
+    border-color: #30363d;
+    border-radius: 4px;
+}
+
+/* text label next to checkbox */
+.checkbox-text {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #e5e7eb;
+}
+
+/*form buttons settings*/
+/* form submit button alignment to the right */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+/* spacing modifier for form actions */
+.form-actions-top {
+    padding-top: 8px;
+}
+
+.form-actions-gap {
+    gap: 12px;
+}
+
+/* primary neon action button styling and transition */
+.btn-primary {
+    background-color: #15fdfd;
+    color: #0b0f17;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-primary:hover {
+    background-color: #0fcfcf;
+}
+.btn-primary svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* register button full width modifier */
+.btn-register {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 32px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(21, 253, 253, 0.1);
+}
+
+
+
+/* product save button padding and shadow */
+.btn-save {
+    padding: 10px 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(21, 253, 253, 0.1);
+}
+
+/* secondary dark ghost button style for import/export actions */
+.btn-ghost {
+    background-color: #0d1117;
+    color: #d1d5db;
+    border: 1px solid #30363d;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.btn-ghost:hover {
+    background-color: #1f2937;
+}
+.btn-ghost svg {
+    width: 16px;
+    height: 16px;
+}
+
+/*toast-timer settings*/
+/* fixed bottom-right position for toast notification container */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 50;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* toast notification card box styling with neon border accent */
+.toast-box {
+    background-color: #161b22;
+    border: 1px solid rgba(21, 253, 253, 0.4);
+    border-left: 4px solid #15fdfd;
+    color: #ffffff;
+    padding: 16px 20px;
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* inner container for toast icon and message text */
+.toast-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.toast-content svg {
+    width: 20px;
+    height: 20px;
+    color: #15fdfd;
+}
+
+/*toast message settings */
+.toast-message {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+/* undo action button styling inside toast notification */
+.btn-undo {
+    background-color: #15fdfd;
+    color: #0b0f17;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.btn-undo:hover {
+    background-color: #0fcfcf;
+}
+
+/*filtering-searching products settings*/
+/* responsive filter bar layout for search and dropdowns */
+.filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+
+/* search wrapper container position relative */
+.search-wrap {
+    position: relative;
+    flex: 1 1 0%;
+}
+
+/* absolute positioning for search icon inside input */
+.search-icon {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    padding-left: 14px;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    color: #9ca3af;
+}
+.search-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* extra left padding on search input for the icon */
+.search-input {
+    padding-left: 40px;
+    padding-right: 16px;
+}
+
+/* category select wrapper sizing */
+.filter-select-wrap {
+    width: 100%;
+}
+
+
+/* flex layout for import/export json buttons */
+.io-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/*products table settings*/
+/* table wrapper with horizontal scroll capabilities */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #30363d;
+    border-radius: 12px;
+}
+
+/* base product table styling and text color */
+.products-table {
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    line-height: 20px;
+    color: #d1d5db;
+}
+
+/* table header styling with uppercase muted text */
+.products-table thead {
+    background-color: #0d1117;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    font-weight: 600;
+    border-bottom: 1px solid #30363d;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* standard cell padding for headers and data cells */
+.products-table th,
+.products-table td {
+    padding: 14px 16px;
+}
+/* pointer cursor for sortable table columns */
+.products-table th.sortable {
+    cursor: pointer;
+}
+.products-table th.sortable:hover {
+    color: #ffffff;
+}
+
+/* neon color for sorting arrow icon */
+.sort-icon {
+    color: #15fdfd;
+}
+
+/* text alignment utility classes */
+.text-right {
+    text-align: right;
+}
+.text-center {
+    text-align: center;
+}
+
+/* individual product row border and hover background effect */
+.product-row {
+    border-bottom: 1px solid rgba(48, 54, 61, 0.4);
+    border-color: rgba(48, 54, 61, 0.4);
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.product-row:hover {
+    background-color: rgba(13, 17, 23, 0.5);
+}
+
+/* divider between rows */
+.products-body > * ~ * {
+    border-top-width: 1px;
+    border-bottom-width: 0;
+    border-color: rgba(48, 54, 61, 0.6);
+}
+
+/* monospace font styling for product ID column */
+.cell-id {
+    font-size: 12px;
+    line-height: 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    color: #9ca3af;
+}
+
+/* bold white text for product name column */
+.cell-name {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* neon category text style */
+.cell-category {
+    font-size: 12px;
+    line-height: 16px;
+    color: #15fdfd;
+}
+
+/* rounded tag badge style for product categories */
+.category-tag {
+    background-color: rgba(21, 253, 253, 0.1);
+    border: 1px solid rgba(21, 253, 253, 0.2);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* monospace font and right alignment for price column */
+.cell-price {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* availability status pill badge base styling */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+/* small status indicator dot */
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+}
+
+/* color themes for status availabilities */
+.status-available {
+    color: #4ade80;
+    background-color: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+.status-available .status-dot {
+    background-color: #4ade80;
+}
+
+.status-soldout {
+    color: #f87171;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.status-soldout .status-dot {
+    background-color: #f87171;
+}
+
+/* right alignment and spacing for action buttons in table rows */
+.cell-actions {
+    text-align: right;
+}
+.cell-actions > * + * {
+    margin-left: 8px;
+}
+
+/* base button styling for table row actions (edit/delete) */
+.btn-row {
+    font-size: 12px;
+    line-height: 16px;
+    background-color: #0d1117;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.btn-row:hover {
+    background-color: #1f2937;
+}
+
+/* blue highlight styling for edit row button */
+.btn-edit {
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* red highlight styling for delete row button */
+.btn-delete {
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/*empty-state settings*/
+/* container styling when products table is empty */
+.empty-state {
+    text-align: center;
+    padding-top: 48px;
+    padding-bottom: 48px;
+    border: 1px dashed #30363d;
+    border-radius: 12px;
+}
+.empty-state svg {
+    width: 48px;
+    height: 48px;
+    color: #6b7280;
+    margin: 0 auto 12px;
+}
+
+/* main heading text inside empty state */
+.empty-title {
+    color: #9ca3af;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+/* subtext description inside empty state */
+.empty-text {
+    font-size: 12px;
+    line-height: 16px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/*product pagination settings*/
+/* pagination bar flex container layout */
+.pagination-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 8px;
+}
+
+
+/* pagination item count info text */
+.page-info {
+    font-size: 12px;
+    line-height: 16px;
+    color: #9ca3af;
+}
+.page-info span {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* flex layout for pagination buttons container */
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* standard style for pagination buttons */
+.page-btn {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    border: 1px solid #30363d;
+    background-color: #0d1117;
+    color: #9ca3af;
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+.page-btn:hover {
+    color: #ffffff;
+    background-color: #1f2937;
+}
+
+/* navigation arrows*/
+.page-nav {
+    font-weight: 500;
+    color: #d1d5db;
+}
+
+/* disabled state for boundary pagination navigation buttons */
+.page-nav.is-disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    color: #6b7280;
+}
+.page-nav.is-disabled:hover {
+    color: #6b7280;
+    background-color: #0d1117;
+}
+
+/* pagination page number buttons font weight */
+.page-num {
+    font-weight: 700;
+}
+
+/* active page highlight style with neon theme */
+.page-num.is-active,
+.page-num.is-active:hover {
+    background-color: #15fdfd;
+    border-color: #15fdfd;
+    color: #0b0f17;
+}
+
+/*modals-pop ups settings*/
+/* prevent body scrolling when modal popup is open */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* full screen dark overlay with backdrop blur for modals */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: modal-fade 150ms ease-out;
+}
+
+/* modal popup dialog box container card styling */
+.modal-box {
+    width: 100%;
+    max-width: 480px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-top: 4px solid #15fdfd;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    animation: modal-pop 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* smaller centered variation for delete confirmation modal */
+.modal-small {
+    max-width: 380px;
+    text-align: center;
+    border-top-color: #ef4444;
+}
+
+/* modal header line alignment */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #30363d;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+/* close 'X' button styling inside modal header */
+.modal-close {
+    font-size: 26px;
+    line-height: 1;
+    color: #9ca3af;
+    padding: 0 6px;
+    border-radius: 8px;
+    transition: color 150ms, background-color 150ms;
+}
+.modal-close:hover {
+    color: #ffffff;
+    background-color: #1f2937;
+}
+
+/* container for icon graphic inside modals */
+.modal-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-icon svg {
+    width: 28px;
+    height: 28px;
+}
+/* danger warning icon color theme */
+.modal-icon-danger {
+    color: #f87171;
+    background-color: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* modal popup title*/
+.modal-title {
+    margin: 0;
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* descriptive warning text inside modal body */
+.modal-text {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #9ca3af;
+}
+
+/* highlighted product name text inside modal */
+.modal-highlight {
+    color: #15fdfd;
+    font-weight: 600;
+}
+
+/* button actions container at the bottom of modals */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+.modal-small .modal-actions {
+    justify-content: center;
+}
+
+/* base button style for modal actions */
+.btn-modal {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* secondary cancel button style inside modals */
+.btn-modal-secondary {
+    color: #d1d5db;
+    background-color: #0d1117;
+    border: 1px solid #30363d;
+}
+.btn-modal-secondary:hover {
+    color: #ffffff;
+    background-color: #1f2937;
+}
+
+/* primary confirm button style inside modals */
+.btn-modal-primary {
+    color: #0b0f17;
+    background-color: #15fdfd;
+    box-shadow: 0 2px 6px rgba(21, 253, 253, 0.1);
+}
+
+.btn-modal-primary:hover {
+    background-color: #0fcfcf;
+}
+
+/* destructive danger button style for delete confirmation */
+.btn-modal-danger {
+    color: #ffffff;
+    background-color: #dc2626;
+    box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.25);
+}
+.btn-modal-danger:hover {
+    background-color: #b91c1c;
+}
+
+/* keyframe animation for smooth modal overlay fade in */
+@keyframes modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* keyframe animation for modal box pop-up scale and slide effect */
+@keyframes modal-pop {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/*footer settings*/
+/* site footer top border and spacing */
+.site-footer {
+    background-color: #161b22;
+    border-top: 1px solid #30363d;
+    margin-top: 48px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* centered footer inner text container sizing and color */
+.footer-inner {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 16px;
+    padding-right: 16px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 16px;
+    color: #9ca3af;
+}
+.footer-inner > * + * {
+    margin-top: 8px;
+}
+
+/*mobile device responsivity*/
+/*640px for small devices (mobile phones-tablets) */
+@media (min-width: 640px) {
+    /* increases horizontal page padding for better spacing */
+    .container {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+    .card {
+        padding: 32px;
+    }
+    /* align card header elements horizontally */
+    .card-header-responsive {
+        flex-direction: row;
+        align-items: center;
+    }
+    /*2-column grid layout for products */
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /*auto width for the registration button */
+    .btn-register {
+        width: auto;
+    }
+    /* align pagination bar items horizontally */
+    .pagination-bar {
+        flex-direction: row;
+    }
+}
+
+/*768px for medium devices*/
+@media (min-width: 768px) {
+    /*customer form to a 2-column layout */
+    .customer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    /*password fields span across 2 columns */
+    .span-wide {
+        grid-column: span 2 / span 2;
+    }
+    /*align filter controls bar horizontally */
+    .filter-bar {
+        flex-direction: row;
+        align-items: center;
+    }
+    /*sets a fixed width for the category select dropdown */
+    .filter-select-wrap {
+        width: 256px;
+    }
+}
+
+/*1024px for large devices (laptops-desktops)*/
+@media (min-width: 1024px) {
+    /*container padding expansion*/
+    .container {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+    /*customer form to a 3-column grid layout */
+    .customer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /*occupy a single column */
+    .span-wide {
+        grid-column: span 1 / span 1;
+    }
+    /*product grid layout to 4 columns expansion*/
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/*1086px: turn to cards*/
+@media (max-width: 1086px) {
+    /*header content vertically stacked for smaller screens */
+    .header-inner {
+        height: auto;
+        padding: 12px 0;
+        flex-direction: column;
+        text-align: center;
+    }
+    /*brand elements vertically stacked*/
+    .brand {
+        flex-direction: column;
+        gap: 8px;
+    }
+    /*logo spacing*/
+    .brand-logo {
+        margin-right: 0;
+        margin-bottom: -70px;
+        width: 200px;
+        height: 200px;
+        object-fit: contain;
+        padding: 0;
+    }
+    /* scale down brand title*/
+    .brand-title {
+        font-size: 18px;
+        line-height: 24px;
+    }
+    /*filter bar items vertically stacked*/
+    .filter-bar {
+        flex-direction: column;
+        gap: 12px;
+    }
+    /*category dropdown wrapper expansion*/
+    .filter-select-wrap {
+        width: 100% !important;
+    }
+    /*import/export buttons to full width */
+    .io-buttons {
+        width: 100%;
+        justify-content: space-between;
+    }
+    /*ghost buttons flexible and centered */
+    .btn-ghost {
+        flex: 1;
+        justify-content: center;
+    }
+    /* Remove table wrapper borders for card layout */
+    .table-wrap {
+        border: none;
+        background: transparent;
+    }
+    /*table structure elements to block layout */
+    .products-table,
+    .products-table tbody,
+    .products-table tr,
+    .products-table td {
+        display: block;
+        width: 100%;
+    }
+    /*hide standard table headers in card view */
+    .products-table thead {
+        display: none;
+    }
+    /*style each product row as an individual card box */
+    .product-row {
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        margin-bottom: 16px;
+        padding: 16px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    /*align table cells inside cards using flexbox*/
+    .product-row td {
+        padding: 8px 0;
+        text-align: left !important;
+        border: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    /*data labels turn to card elements dynamically*/
+    .product-row td.cell-id::before { content: "ID:"; color: #9ca3af; font-weight: 600; }
+    .product-row td.cell-name::before { content: "ΠΡΟΪΟΝ:"; color: #9ca3af; font-weight: 600; }
+    .product-row td.cell-category::before { content: "ΚΑΤΗΓΟΡΙΑ:"; color: #9ca3af; font-weight: 600; }
+    .product-row td.cell-price::before { content: "ΤΙΜΗ:"; color: #9ca3af; font-weight: 600; }
+
+    /*align action buttons container at the bottom of the card */
+    .cell-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid #30363d !important;
+        justify-content: flex-end;
+    }
+    /*shortens long text*/
+    .category-tag {
+        display: inline-block;
+        max-width: 180px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle;
+    }
+}
+
+/*navigation bar links*/
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-links a:hover,
+    .nav-links button:hover {
+        color: #15fdfd;
+    }
