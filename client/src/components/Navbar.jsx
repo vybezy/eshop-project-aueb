@@ -14,48 +14,56 @@ export default function Navbar({ cartCount }) {
   }
 
   return (
-    <nav
-      style={{
-        display: 'flex',
-        gap: 16,
-        alignItems: 'center',
-        padding: '12px 16px',
-        borderBottom: '1px solid #e5e7eb',
-        background: '#f9fafb',
-        flexWrap: 'wrap',
-      }}
-    >
-      <Link to="/" style={{ fontWeight: 600, textDecoration: 'none' }}>
-        Κατάλογος
-      </Link>
-      <Link to="/cart" style={{ textDecoration: 'none' }}>
-        Καλάθι ({cartCount})
-      </Link>
-      <Link to="/orders" style={{ textDecoration: 'none' }}>
-        Οι Παραγγελίες μου
-      </Link>
+    <header className="site-header">
+      <div className="container header-inner">
+        <div className="brand">
+          <div className="brand-icon">
+              <Link to="/" className="brand-link" title="Επιστροφή στην αρχή">
+                  <img src="/logo.png" alt="Platon Gym & Fitness" className="brand-logo"/>
+              </Link>
+          </div>
+          <div>
+              <h1 className="brand-title">
+                  PLATON<span className="title-gym">GYM</span> <span className="title-fitness">& FITNESS</span>
+              </h1>
+              <p className="brand-subtitle">Επαγγελματικός Γυμναστηριακός Εξοπλισμός</p>
+          </div>
+        </div>
 
-      {token ?( // if logged in show these
-        <>
-          <span>Γειά, {user.firstName}</span>
-          <button onClick={handleLogout}>Αποσύνδεση</button>
-        </>
-      ) : ( // if logged out show these
-        <>
-          <Link to="/login" style={{ textDecoration: 'none' }}>
-            Σύνδεση
-          </Link>
-          <Link to="/register" style={{ textDecoration: 'none' }}>
-            Εγγραφή
-          </Link>
-        </>
-      )}
+        <nav className="nav-links">
 
-      {user && user.role === 'Admin' && (
-        <Link to="/adminproducts" style={{ textDecoration: 'none' }}>
-          Admin
-        </Link>
-      )}
-    </nav>
+          {user && user.role === 'Admin' && (
+            <Link to="/adminproducts">
+              Admin
+            </Link>
+          )}
+
+          <Link to="/">
+            Κατάλογος
+          </Link>
+          <Link to="/orders">
+            Οι Παραγγελίες μου
+          </Link>
+          <Link to="/cart">
+            Καλάθι ({cartCount})
+          </Link>
+
+          {token ?( // if logged in show these
+            <>
+              <button onClick={handleLogout}>Αποσύνδεση</button>
+            </>
+          ) : ( // if logged out show these
+            <>
+              <Link to="/login">
+                Σύνδεση
+              </Link>
+              <Link to="/register">
+                Εγγραφή
+              </Link>
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
   );
 }
