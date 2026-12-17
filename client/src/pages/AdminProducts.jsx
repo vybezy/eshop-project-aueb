@@ -1,4 +1,12 @@
 export default function AdminProducts() {
+
+  const user = JSON.parse(localStorage.getItem(user));
+
+  if (!user || user.role !== 'Admin') {
+    return (
+      <p>Δεν έχετε πρόβαση σε αυτή την ιστοσελίδα.</p>
+    )
+  }
   return (
     <div>
       <section id="productsSection" className="stack">
