@@ -24,7 +24,7 @@ export default function Navbar({ cartCount }) {
           </div>
           <div>
               <h1 className="brand-title">
-                  PLATON<span className="title-gym">GYM</span> <span className="title-fitness">& FITNESS</span>
+                  PLATON <span className="title-gym">GYM</span> <span className="title-fitness">& FITNESS</span>
               </h1>
               <p className="brand-subtitle">Επαγγελματικός Γυμναστηριακός Εξοπλισμός</p>
           </div>
