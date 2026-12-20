@@ -1,6 +1,54 @@
+import { useState, useEffect } from 'react';
+import { fetchProducts, createProduct } from '../api';
+
 export default function AdminProducts() {
 
-  const user = JSON.parse(localStorage.getItem(user));
+  const [products, setProducts] = useState([]); // list of products in a state
+  const [message, setMessage] = useState('');
+
+  // one state per box of the "add product" form
+  const [name, setName] = useState('');
+  const [category, setCategory] = useState('');
+  const [price, setPrice] = useState('');
+  const [stock, setStock] = useState('');
+
+  useEffect(() => {
+    async function load(){
+      try{
+        const data = await fetchProducts();
+
+        setProducts(data);
+      } catch(err) {
+        setMessage(err.message);
+      }
+    }
+    load();
+  }, []);
+
+  async function handleAdd(e) {
+    e.preventDefault(); // dont reload the page
+
+    try {
+      const data = await createProduct({
+        name,
+        category,
+        price: Number(price),
+        stock: Number(stock),
+      });
+
+      setProducts([...products, data.product]);
+
+      setName('');
+      setCategory('');
+      setPrice('');
+      setStock('');
+      setMessage('Το προϊόν προστέθηκε!');
+    } catch (err) {
+      setMessage(err.message);
+    }
+  }
+
+  const user = JSON.parse(localStorage.getItem('user'));
 
   if (!user || user.role !== 'Admin') {
     return (
@@ -21,7 +69,7 @@ export default function AdminProducts() {
                     </div>
                 </div>
 
-                <form id="productForm" className="stack">
+                <form id="productForm" className="stack" onSubmit={handleAdd}>
 
                     <div className="form-grid product-grid">
                         <div>
@@ -29,6 +77,7 @@ export default function AdminProducts() {
                                 Όνομα Προϊόντος *
                             </label>
                             <input type="text" id="prodName" required
+                                value={name} onChange={e => setName(e.target.value)}
                                 placeholder="π.χ. ΑΛΤΗΡΑΣ RUBBER 20KG"
                                 className="field input"/>
                         </div>
@@ -37,7 +86,8 @@ export default function AdminProducts() {
                             <label htmlFor="prodCategory" className="field-label">
                                 Κατηγορία *
                             </label>
-                            <select id="prodCategory" required className="field input" defaultValue="">
+                            <select id="prodCategory" required className="field input"
+                                value={category} onChange={e => setCategory(e.target.value)}>
                                 <option value="">Επιλέξτε Κατηγορία</option>
                                 <option value="ΑΛΤΗΡΕΣ & ΒΑΡΗ">ΑΛΤΗΡΕΣ & ΒΑΡΗ</option>
                                 <option value="ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ">ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ</option>
@@ -52,6 +102,7 @@ export default function AdminProducts() {
                                 Τιμή (€) *
                             </label>
                             <input type="number" id="prodPrice" step="0.01" min="0.01" required
+                                value={price} onChange={e => setPrice(e.target.value)}
                                 placeholder="49.99"
                                 className="field input"/>
                         </div>
@@ -60,7 +111,8 @@ export default function AdminProducts() {
                           <label htmlFor="prodStock" className="field-label">
                             Απόθεμα *
                           </label>
-                          <input type="number" id="prodStock" step="1" min="0" placeholder="10" className="field input"/>
+                          <input type="number" id="prodStock" step="1" min="0" placeholder="10" className="field input"
+                            value={stock} onChange={e => setStock(e.target.value)}/>
                         </div>
 
                     </div>
@@ -128,6 +180,21 @@ export default function AdminProducts() {
                             </tr>
                         </thead>
                         <tbody id="productsTableBody" className="products-body">
+                          {products.map(product => (
+                            <tr key={product._id} className="product-row">
+                                <td className="cell-id">{product._id.slice(-6)}</td>
+                                <td className="cell-name">{product.name}</td>
+                                <td className="cell-category">
+                                    <span className="category-tag">{product.category}</span>
+                                </td>
+                                <td className="cell-price">{product.price.toFixed(2)}€</td>
+                                <td className="cell-stock">{product.stock}</td>
+                                <td className="cell-actions">
+                                    <button className="btn-row btn-edit"> Επεξεργασία</button>
+                                    <button className="btn-row btn-delete"> Διαγραφή</button>
+                                </td>
+                            </tr>
+                          ))}
                         </tbody>
                     </table>
                 </div>
@@ -141,7 +208,7 @@ export default function AdminProducts() {
                 </div>
 
             </div>
-
+            <p>{message}</p>
         </section>
     </div>
   );
