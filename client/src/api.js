@@ -24,7 +24,7 @@ export async function register(user) {
     return data;
 }
 
-// --- Register ---
+// --- Login ---
 export async function login(user) {
 
     const res = await fetch(`${API_BASE}/auth/login`, {
@@ -40,6 +40,64 @@ export async function login(user) {
     }
 
     return data;
+}
+// --- Product Management Page ---
+export async function createProduct(product){
+
+  const res = await fetch(`${API_BASE}/products`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify(product),
+  });
+
+  const data = await res.json(); // reads res body
+
+    if (!res.ok) { // res.ok = true (200,201)
+        throw new Error(data.message);
+    }
+
+    return data;
+}
+
+export async function updateProduct(id, product){
+
+  const res = await fetch(`${API_BASE}/products/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+      },
+      body: JSON.stringify(product),
+  });
+
+  const data = await res.json(); // reads res body
+
+  if (!res.ok) { // res.ok = true (200,201)
+      throw new Error(data.message);
+  }
+
+  return data;
+}
+
+export async function deleteProduct(id){
+
+  const res = await fetch(`${API_BASE}/products/${id}`, {
+      method: 'DELETE',
+      headers: {
+        ...getAuthHeaders(),
+      },
+  });
+
+  const data = await res.json(); // reads res body
+
+  if (!res.ok) { // res.ok = true (200,201)
+      throw new Error(data.message);
+  }
+
+  return data;
 }
 
 // --- Products ---
