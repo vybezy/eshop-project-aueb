@@ -7,6 +7,8 @@ export default function ProductCard({ product, onAddToCart }) {
 
   const outOfStock = product.stock <= 0;
 
+  const user = JSON.parse(localStorage.getItem('user')); // whos logged in (null if nobody)
+
   return (
     <div style={{ border: '1px solid #ddd', borderRadius: 8, padding: 12 }}>
       {imageUrl && (
@@ -28,7 +30,9 @@ export default function ProductCard({ product, onAddToCart }) {
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <strong>{Number(product.price).toFixed(2)} €</strong>
-        <span>Stock: {product.stock}</span>
+        {user && user.role === 'Admin' && ( // only admin sees stock number
+          <span>Stock: {product.stock}</span>
+        )}
       </div>
 
       <button
