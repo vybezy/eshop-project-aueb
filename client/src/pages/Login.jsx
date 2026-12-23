@@ -33,16 +33,46 @@ export default function Login() { // runs every time react draws page
   }
 
   return (
-    <div>
-      <h1>Login</h1>
-      <form onSubmit={handleLogin}>
-        <input value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" />
-        <input value={password} type="password" onChange={e => setPassword(e.target.value)} placeholder="Password" />
-        <button type="submit">
-          Login
-        </button>
-      </form>
-      <p>{message}</p>
-    </div>
+    <main className="container main-content">
+      <section className="card">
+        {/* register card */}
+        <div className="card-header">
+          <div>
+            <h2 className="card-title">
+              <span className="dot"></span>
+              Φόρμα Σύνδεσης Πελάτη
+            </h2>
+            <p className="card-desc">Συμπληρώστε τα στοιχεία σας</p>
+          </div>
+        </div>
+
+        <form onSubmit={handleLogin} className="stack">
+          <div className="form-grid customer-grid">
+            <div>
+              <label htmlFor="loginEmail" className="field-label">Email *</label>
+              <input id="loginEmail" type="email" required
+                value={email} onChange={e => setEmail(e.target.value)}
+                placeholder="Email"
+                className="field input" />
+            </div>
+
+            <div>
+              <label htmlFor="loginPassword" className="field-label">Password *</label>
+              <input id="loginPassword" type="password" required
+                value={password} onChange={e => setPassword(e.target.value)}
+                placeholder="Password"
+                className="field input" />
+            </div>
+          </div>
+
+          <div className="form-actions form-actions-top">
+            <span className="validation-msg">{message}</span>
+            <button type="submit" className="btn-primary btn-register">
+              Σύνδεση
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
   );
 }
