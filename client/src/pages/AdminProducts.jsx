@@ -11,7 +11,16 @@ export default function AdminProducts() {
   const [category, setCategory] = useState('');
   const [price, setPrice] = useState('');
   const [stock, setStock] = useState('');
+
+  // the edit popup: editingId = null means the popup is closed
   const [editingId, setEditingId] = useState(null);
+  const [editName, setEditName] = useState('');
+  const [editCategory, setEditCategory] = useState('');
+  const [editPrice, setEditPrice] = useState('');
+  const [editStock, setEditStock] = useState('');
+
+  // the delete popup: the product we are about to delete, or null = popup closed
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   useEffect(() => {
     async function load(){
@@ -30,25 +39,14 @@ export default function AdminProducts() {
         e.preventDefault(); // dont reload the page
 
         try {
-            const productData = {
+            const data = await createProduct({
                 name,
                 category,
-                price: Number(price),
+                price: Number(price), // boxes give text, the model wants numbers
                 stock: Number(stock),
-            };
-
-            if (editingId) {
-                const data = await updateProduct(editingId, productData);
-                setProducts(products.map(p=>p._id === editingId ? data.product : p));
-                setMessage('Το προϊόν ενημερώθηκε.');
-            } else {
-                const data = await createProduct(productData);
-                setProducts([...products, data.product]);
-
-                setMessage('Το προϊόν προστέθηκε!');
-            }
-
-            setEditingId(null); // back to "add" mode
+            });
+            setProducts([...products, data.product]); // add the new product to the table
+            setMessage('Το προϊόν προστέθηκε!');
 
             // empty the boxes again
             setName('');
@@ -60,23 +58,52 @@ export default function AdminProducts() {
         }
     }
 
+    // opens the popup, filled with the product's current values
     function startEdit(product) {
         setEditingId(product._id);
-        setName(product.name);
-        setCategory(product.category);
-        setPrice(product.price);
-        setStock(product.stock);
+        setEditName(product.name);
+        setEditCategory(product.category);
+        setEditPrice(product.price);
+        setEditStock(product.stock);
     }
 
-    async function handleDelete(id) {
-        if (!window.confirm('Διαγραφή προϊόντος;')) return;
+    // closes the popup without saving
+    function closeEdit() {
+        setEditingId(null);
+    }
+
+    // the popup's "save" button
+    async function handleSaveEdit(e) {
+        e.preventDefault();
 
         try {
-            await deleteProduct(id);
-            setProducts(products.filter(p => p._id !== id));
+            const data = await updateProduct(editingId, {
+                name: editName,
+                category: editCategory,
+                price: Number(editPrice),
+                stock: Number(editStock),
+            });
+            // swap the old row for the updated product
+            setProducts(products.map(p => p._id === editingId ? data.product : p));
+            setMessage('Το προϊόν ενημερώθηκε.');
+            closeEdit();
         } catch (err) {
             setMessage(err.message);
         }
+    }
+
+    // the popup's "Διαγραφή" button: deletes the product stored in deleteTarget
+    async function handleDelete() {
+        const id = deleteTarget._id;
+
+        try {
+            await deleteProduct(id);
+            setProducts(products.filter(p => p._id !== id)); // remove its row
+            setMessage('Το προϊόν διαγράφηκε.');
+        } catch (err) {
+            setMessage(err.message);
+        }
+        setDeleteTarget(null); // close the popup
     }
 
   const user = JSON.parse(localStorage.getItem('user'));
@@ -94,7 +121,7 @@ export default function AdminProducts() {
                     <div>
                         <h2 id="productFormTitle" className="card-title">
                             <span className="dot"></span>
-                            {editingId ? 'Επεξεργασία Προϊόντος' : 'Προσθήκη Νέου Προϊόντος'}
+                            Προσθήκη Νέου Προϊόντος
                         </h2>
                         <p className="card-desc">Εισάγετε τα στοιχεία του προϊόντος</p>
                     </div>
@@ -153,7 +180,7 @@ export default function AdminProducts() {
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
                             </svg>
-                            <span id="saveProductBtnText">{editingId ? 'Αποθήκευση Αλλαγών' : 'Προσθήκη Προϊόντος'}</span>
+                            <span id="saveProductBtnText">Προσθήκη Προϊόντος</span>
                         </button>
                     </div>
                 </form>
@@ -222,7 +249,7 @@ export default function AdminProducts() {
                                 <td className="cell-stock">{product.stock}</td>
                                 <td className="cell-actions">
                                     <button className="btn-row btn-edit" onClick={() => startEdit(product)}> Επεξεργασία</button>
-                                    <button className="btn-row btn-delete" onClick={() => handleDelete(product._id)}> Διαγραφή</button>
+                                    <button className="btn-row btn-delete" onClick={() => setDeleteTarget(product)}> Διαγραφή</button>
                                 </td>
                             </tr>
                           ))}
@@ -241,6 +268,80 @@ export default function AdminProducts() {
             </div>
             <p>{message}</p>
         </section>
+
+        {/* EDIT POPUP (the edit modal from Assignment 1): only drawn while editingId is set */}
+        {editingId && (
+          <div className="modal-overlay" onClick={closeEdit}>
+            {/* stopPropagation: a click INSIDE the box should not count as a click on the dark background */}
+            <div className="modal-box" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
+              <div className="modal-header">
+                <h3 className="card-title">
+                  <span className="dot dot-amber"></span>
+                  Επεξεργασία Προϊόντος
+                </h3>
+                <button type="button" className="modal-close" title="Κλείσιμο" onClick={closeEdit}>&times;</button>
+              </div>
+
+              <form className="stack" onSubmit={handleSaveEdit}>
+                <div>
+                  <label htmlFor="editName" className="field-label">Όνομα Προϊόντος *</label>
+                  <input type="text" id="editName" required className="field input"
+                    value={editName} onChange={e => setEditName(e.target.value)} />
+                </div>
+
+                <div>
+                  <label htmlFor="editCategory" className="field-label">Κατηγορία *</label>
+                  <select id="editCategory" required className="field input"
+                    value={editCategory} onChange={e => setEditCategory(e.target.value)}>
+                    <option value="ΑΛΤΗΡΕΣ & ΒΑΡΗ">ΑΛΤΗΡΕΣ & ΒΑΡΗ</option>
+                    <option value="ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ">ΟΡΓΑΝΑ ΓΥΜΝΑΣΤΙΚΗΣ</option>
+                    <option value="ΡΟYΧΙΣΜΟΣ">ΡΟYΧΙΣΜΟΣ</option>
+                    <option value="ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ">ΣΥΜΠΛΗΡΩΜΑΤΑ & ΔΙΑΤΡΟΦΗ</option>
+                    <option value="ΑΞΕΣΟΥΑΡ">ΑΞΕΣΟΥΑΡ</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label htmlFor="editPrice" className="field-label">Τιμή (€) *</label>
+                  <input type="number" id="editPrice" step="0.01" min="0.01" required className="field input"
+                    value={editPrice} onChange={e => setEditPrice(e.target.value)} />
+                </div>
+
+                <div>
+                  <label htmlFor="editStock" className="field-label">Απόθεμα *</label>
+                  <input type="number" id="editStock" step="1" min="0" required className="field input"
+                    value={editStock} onChange={e => setEditStock(e.target.value)} />
+                </div>
+
+                <div className="modal-actions">
+                  <button type="button" className="btn-modal btn-modal-secondary" onClick={closeEdit}>Ακύρωση</button>
+                  <button type="submit" className="btn-modal btn-modal-primary">Αποθήκευση Αλλαγών</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* DELETE POPUP (the delete modal from Assignment 1): only drawn while deleteTarget is set */}
+        {deleteTarget && (
+          <div className="modal-overlay" onClick={() => setDeleteTarget(null)}>
+            <div className="modal-box modal-small" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
+              <div className="modal-icon modal-icon-danger">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </div>
+              <h3 className="modal-title">Διαγραφή Προϊόντος</h3>
+              <p className="modal-text">
+                Είστε βέβαιοι για τη διαγραφή του προϊόντος <strong className="modal-highlight">{deleteTarget.name}</strong>;
+              </p>
+              <div className="modal-actions">
+                <button type="button" className="btn-modal btn-modal-secondary" onClick={() => setDeleteTarget(null)}>Ακύρωση</button>
+                <button type="button" className="btn-modal btn-modal-danger" onClick={handleDelete}>Διαγραφή</button>
+              </div>
+            </div>
+          </div>
+        )}
     </div>
   );
 }
