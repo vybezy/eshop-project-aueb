@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchProducts, createProduct } from '../api';
+import { fetchProducts, createProduct, deleteProduct } from '../api';
 
 export default function AdminProducts() {
 
@@ -25,28 +25,39 @@ export default function AdminProducts() {
     load();
   }, []);
 
-  async function handleAdd(e) {
-    e.preventDefault(); // dont reload the page
+    async function handleAdd(e) {
+        e.preventDefault(); // dont reload the page
 
-    try {
-      const data = await createProduct({
-        name,
-        category,
-        price: Number(price),
-        stock: Number(stock),
-      });
+        try {
+            const data = await createProduct({
+                name,
+                category,
+                price: Number(price),
+                stock: Number(stock),
+            });
 
-      setProducts([...products, data.product]);
+            setProducts([...products, data.product]);
 
-      setName('');
-      setCategory('');
-      setPrice('');
-      setStock('');
-      setMessage('Το προϊόν προστέθηκε!');
-    } catch (err) {
-      setMessage(err.message);
+            setName('');
+            setCategory('');
+            setPrice('');
+            setStock('');
+            setMessage('Το προϊόν προστέθηκε!');
+        } catch (err) {
+            setMessage(err.message);
+        }
     }
-  }
+
+    async function handleDelete(id) {
+        if (!window.confirm('Διαγραφή προϊόντος;')) return;
+
+        try {
+            await deleteProduct(id);
+            setProducts(products.filter(p => p._id !== id));
+        } catch (err) {
+            setMessage(err.message);
+        }
+    }
 
   const user = JSON.parse(localStorage.getItem('user'));
 
