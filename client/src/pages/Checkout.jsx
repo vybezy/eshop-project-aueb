@@ -54,7 +54,7 @@ export default function Checkout({ cart, onClearCart }) {
         )}
         {typeof createdOrder.totalPrice === 'number' && (
           <p>
-            <strong>Τελικό ποσό (server):</strong>{' '}
+            <strong>Τελικό ποσό:</strong>{' '}
             {createdOrder.totalPrice.toFixed(2)} €
           </p>
         )}
