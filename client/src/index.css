@@ -1312,13 +1312,31 @@ body.modal-open {
 }
 
 /*navigation bar links*/
-    .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-    }
+/* links in a row on the right side of the header */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-    .nav-links a:hover,
-    .nav-links button:hover {
-        color: #15fdfd;
-    }
+/* each link is a white pill w bold capitals */
+.nav-links a,
+.nav-links button {
+    color: #ffffff;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: background-color 150ms ease;
+}
+
+/* lighter background on hover */
+.nav-links a:hover,
+.nav-links button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
