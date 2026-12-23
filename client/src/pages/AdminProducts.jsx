@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { fetchProducts, createProduct, deleteProduct } from '../api';
+import { fetchProducts, createProduct, updateProduct, deleteProduct } from '../api';
 
 export default function AdminProducts() {
 
@@ -11,6 +11,7 @@ export default function AdminProducts() {
   const [category, setCategory] = useState('');
   const [price, setPrice] = useState('');
   const [stock, setStock] = useState('');
+  const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
     async function load(){
@@ -29,23 +30,42 @@ export default function AdminProducts() {
         e.preventDefault(); // dont reload the page
 
         try {
-            const data = await createProduct({
+            const productData = {
                 name,
                 category,
                 price: Number(price),
                 stock: Number(stock),
-            });
+            };
 
-            setProducts([...products, data.product]);
+            if (editingId) {
+                const data = await updateProduct(editingId, productData);
+                setProducts(products.map(p=>p._id === editingId ? data.product : p));
+                setMessage('Το προϊόν ενημερώθηκε.');
+            } else {
+                const data = await createProduct(productData);
+                setProducts([...products, data.product]);
 
+                setMessage('Το προϊόν προστέθηκε!');
+            }
+
+            setEditingId(null); // back to "add" mode
+
+            // empty the boxes again
             setName('');
             setCategory('');
             setPrice('');
             setStock('');
-            setMessage('Το προϊόν προστέθηκε!');
         } catch (err) {
             setMessage(err.message);
         }
+    }
+
+    function startEdit(product) {
+        setEditingId(product._id);
+        setName(product.name);
+        setCategory(product.category);
+        setPrice(product.price);
+        setStock(product.stock);
     }
 
     async function handleDelete(id) {
@@ -74,7 +94,7 @@ export default function AdminProducts() {
                     <div>
                         <h2 id="productFormTitle" className="card-title">
                             <span className="dot"></span>
-                            Προσθήκη Νέου Προϊόντος
+                            {editingId ? 'Επεξεργασία Προϊόντος' : 'Προσθήκη Νέου Προϊόντος'}
                         </h2>
                         <p className="card-desc">Εισάγετε τα στοιχεία του προϊόντος</p>
                     </div>
@@ -133,7 +153,7 @@ export default function AdminProducts() {
                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
                             </svg>
-                            <span id="saveProductBtnText">Προσθήκη Προϊόντος</span>
+                            <span id="saveProductBtnText">{editingId ? 'Αποθήκευση Αλλαγών' : 'Προσθήκη Προϊόντος'}</span>
                         </button>
                     </div>
                 </form>
@@ -201,8 +221,8 @@ export default function AdminProducts() {
                                 <td className="cell-price">{product.price.toFixed(2)}€</td>
                                 <td className="cell-stock">{product.stock}</td>
                                 <td className="cell-actions">
-                                    <button className="btn-row btn-edit"> Επεξεργασία</button>
-                                    <button className="btn-row btn-delete"> Διαγραφή</button>
+                                    <button className="btn-row btn-edit" onClick={() => startEdit(product)}> Επεξεργασία</button>
+                                    <button className="btn-row btn-delete" onClick={() => handleDelete(product._id)}> Διαγραφή</button>
                                 </td>
                             </tr>
                           ))}
